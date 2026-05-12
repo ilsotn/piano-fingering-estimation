@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(group Extension *)",
+      "PowerShell(cd \"C:\\\\Users\\\\ilyas\\\\Projects\\\\Piano Fingering Estimation\\\\PianoFingeringDataset_v1.2\"; Get-ChildItem -Recurse -File | ForEach-Object { $_.Extension } | Sort-Object | Get-Unique -AsString)",
+      "PowerShell(cd \"C:\\\\Users\\\\ilyas\\\\Projects\\\\Piano Fingering Estimation\\\\PianoFingeringDataset_v1.2\"; $files = @\\(\\); Get-ChildItem -Recurse -File | ForEach-Object { $files += @\\($_.Extension\\) }; $files | Group-Object | Select-Object @{Name=\"Extension\";Expression={$_.Name}}, @{Name=\"Count\";Expression={$_.Count}} | Sort-Object Count -Descending)",
+      "PowerShell(cd \"C:\\\\Users\\\\ilyas\\\\Projects\\\\Piano Fingering Estimation\\\\PianoFingeringDataset_v1.2\"; \\(Get-ChildItem -Path \"ScorePDF\" | Measure-Object\\).Count)",
+      "PowerShell(cd \"C:\\\\Users\\\\ilyas\\\\Projects\\\\Piano Fingering Estimation\\\\PianoFingeringDataset_v1.2\"; $files = Get-ChildItem -Recurse -File; $files | Group-Object Extension | ForEach-Object { [PSCustomObject]@{Extension=$_.Name;Count=$_.Count} })",
+      "PowerShell(cd \"C:\\\\Users\\\\ilyas\\\\Projects\\\\Piano Fingering Estimation\\\\PianoFingeringDataset_v1.2\"; $total = \\(Get-ChildItem -Recurse -File | Measure-Object -Property Length -Sum\\).Sum; \"$\\($total / 1MB\\) MB\")",
+      "PowerShell(cd \"C:\\\\Users\\\\ilyas\\\\Projects\\\\Piano Fingering Estimation\\\\PianoFingeringDataset_v1.2\"; $files = Get-ChildItem -Recurse -File; $count = @{}; foreach\\($f in $files\\) { $ext = $f.Extension; if\\(-not $count[$ext]\\) { $count[$ext] = 0 }; $count[$ext]++ }; $count)",
+      "PowerShell(\\(Get-Content \"C:\\\\Users\\\\ilyas\\\\Projects\\\\Piano Fingering Estimation\\\\PianoFingeringDataset_v1.2\\\\List.csv\" | Measure-Object -Line\\).Lines)"
+    ]
+  }
+}
